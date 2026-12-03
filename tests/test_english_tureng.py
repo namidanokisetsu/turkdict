@@ -26,7 +26,7 @@ class EnglishTurengTests(unittest.TestCase):
     def test_english_direction_and_all_overflow_translations_survive_both_formats(self):
         meanings = ['ev', 'konut'] + [f'çeviri {i}' for i in range(12)]
         row = english_row('house', meanings, dict(visible_translations=10))
-        body, extra = bilingual_content(row[5], 'house')
+        body, extra = bilingual_content(row[5], 'house', source='tureng')
         self.assertIn('bword://house (Tureng)', body)
         self.assertIn('çeviri 11', extra[1])
         with tempfile.TemporaryDirectory() as folder:

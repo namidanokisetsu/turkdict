@@ -42,7 +42,7 @@ Use `--help` for each script's options. Set input and output paths explicitly; s
 | Separate source dictionaries | `scripts/separate_dictionaries.py` | Refreshed release and canonical export report |
 | Add English-to-Turkish Tureng | `scripts/add_english_tureng.py` | Separated release and pinned Tureng snapshot |
 | Remove redundant headings | `scripts/remove_source_headings.py` | Separated Yomitan release |
-| Export KOReader | `scripts/export_koreader.py` | Completed Yomitan release |
+| Export StarDict | `scripts/export_koreader.py` | Completed Yomitan release |
 | Build optional morphology | `scripts/export_koreader_morphology.py` | Matching KOReader base, canonical forms, original mappings |
 | Package individual dictionaries | `scripts/package_release.py` | Matching application releases with separated source dictionaries |
 
@@ -58,6 +58,15 @@ node scripts/check_yomitan_browser.mjs PATH_TO_YOMITAN_RELEASE build/browser-val
 
 Some checks also need the matching Yomitan source checkout in `research/yomitan`. Browser checks use a separate profile. Keep it to use `--resume` or `--reuse-from`; otherwise, start a fresh import.
 
-The publish directory contains one ZIP per dictionary or lookup resource. Wiktionary and the standalone etymology pack stay in the build inputs for validation and are excluded from the public assets.
+The individual-download release contains one ZIP per dictionary or lookup resource.
+
+## Readest StarDict
+
+Use the Tureng and TDK StarDict files from the [individual downloads](https://github.com/namidanokisetsu/turkdict/releases/tag/v0.1.2) and the [Wiktionary StarDict input](https://github.com/namidanokisetsu/turkdict/releases/download/v0.1.3/turkish-wiktionary-stardict.zip). Pass the extracted `.ifo` paths. Keep each `.idx` and `.dict.dz` alongside its `.ifo`.
+
+```powershell
+python scripts/export_readest.py --tureng TURENG_IFO --wiktionary WIKTIONARY_IFO --tdk TDK_IFO --output build/readest
+python scripts/package_bundles.py --readest build/readest --individual INDIVIDUAL_RELEASE_DIRECTORY --wiktionary WIKTIONARY_DIRECTORY --destination build/releases/bundles
+```
 
 Build reports contain absolute paths. Update those paths if you move the data. Re-run checks after changing exported dictionaries.

@@ -26,7 +26,7 @@ class SourceSeparationTests(unittest.TestCase):
     def test_standalone_tureng_keeps_overflow_accessible_in_koreader(self):
         records = [('tureng', [dict(text=f'translation{i}') for i in range(15)], 'word')]
         _, row = next(separated_rows('word', records, dict(visible_translations=10)))
-        body, extra = bilingual_content(row[5], 'word')
+        body, extra = bilingual_content(row[5], 'word', source='tureng')
         self.assertIn('bword://word (Tureng)', body)
         self.assertNotIn('translation14', body)
         self.assertIn('translation14', extra[1])
